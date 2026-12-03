@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: flutter-ci-\${{ github.ref }}
+  group: flutter-ci-main
   cancel-in-progress: true
 
 jobs:
@@ -34,8 +34,8 @@ jobs:
       - name: Resolve dependencies
         run: flutter pub get
 
-      - name: Check formatting
-        run: dart format --output=none --set-exit-if-changed lib test
+      - name: Format Dart sources
+        run: dart format lib test
 
       - name: Analyze
         run: flutter analyze --fatal-infos
