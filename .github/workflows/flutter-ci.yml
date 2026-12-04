@@ -6,28 +6,23 @@ on:
   pull_request:
     branches: [main]
   workflow_dispatch:
-  issue_comment:
-    types: [created]
 
 permissions:
   contents: write
 
 concurrency:
-  group: mix-pilot-ci-\${{ github.ref }}
+  group: mix-pilot-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   analyze-test-build:
-    if: >-
-      github.event_name != 'issue_comment' ||
-      (github.event.issue.pull_request && github.event.comment.body == '/run-ci')
     name: Analyze, test, and build Android
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
         with:
-          ref: \${{ github.head_ref || github.ref }}
+          ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
 
       - name: Set up Flutter
@@ -80,5 +75,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: add generated Android and iOS projects [skip ci]"
-          target_branch="\${GITHUB_HEAD_REF:-main}"
+          target_branch="${GITHUB_HEAD_REF:-main}"
           git push origin "HEAD:\${target_branch}"
