@@ -65,7 +65,7 @@ jobs:
           retention-days: 7
 
       - name: Commit generated platform projects
-        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
+        if: ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           git add android ios .metadata pubspec.lock lib test
           if git diff --cached --quiet; then
