@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../app/mix_pilot_theme.dart';
 import '../../mixer/domain/mixer_capabilities.dart';
@@ -59,16 +59,13 @@ class HomeSection extends StatelessWidget {
                   runSpacing: 8,
                   children: <Widget>[
                     _MetricChip(
-                      label: profile.totalInputChannels.toString() +
-                          ' mixer channels',
+                      label: '${profile.totalInputChannels} mixer channels',
                     ),
                     _MetricChip(
-                      label:
-                          profile.auxOutputCount.toString() + ' AUX outputs',
+                      label: '${profile.auxOutputCount} AUX outputs',
                     ),
                     _MetricChip(
-                      label: profile.fxProcessorCount.toString() +
-                          ' FX processors',
+                      label: '${profile.fxProcessorCount} FX processors',
                     ),
                   ],
                 ),
@@ -103,8 +100,8 @@ class HomeSection extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 14),
-        Card(
-          child: const Padding(
+        const Card(
+          child: Padding(
             padding: EdgeInsets.all(16),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
