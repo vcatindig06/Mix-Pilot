@@ -22,6 +22,7 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          ref: \${{ github.head_ref || github.ref }}
           fetch-depth: 0
 
       - name: Set up Flutter
@@ -64,7 +65,7 @@ jobs:
           retention-days: 7
 
       - name: Commit generated platform projects
-        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        if: (github.event_name == 'push' && github.ref == 'refs/heads/main') || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)
         run: |
           git add android ios .metadata pubspec.lock lib test
           if git diff --cached --quiet; then
@@ -74,4 +75,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: add generated Android and iOS projects [skip ci]"
-          git push origin HEAD:main
+          target_branch="\${GITHUB_HEAD_REF:-main}"
+          git push origin "HEAD:\${target_branch}"
