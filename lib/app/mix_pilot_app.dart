@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'mix_pilot_theme.dart';
 import 'navigation/mix_pilot_shell.dart';
