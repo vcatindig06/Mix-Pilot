@@ -76,4 +76,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore: add generated Android and iOS projects [skip ci]"
           target_branch="${GITHUB_HEAD_REF:-main}"
-          git push origin "HEAD:\${target_branch}"
+          git push origin "HEAD:${target_branch}"
