@@ -8,19 +8,21 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: flutter-ci-main
+  group: mix-pilot-ci-\${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
-  analyze-and-test:
-    name: Analyze and test
+  analyze-test-build:
+    name: Analyze, test, and build Android
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -30,6 +32,13 @@ jobs:
 
       - name: Show toolchain
         run: flutter --version
+
+      - name: Generate Android and iOS projects
+        run: flutter create --platforms=android,ios --project-name=mix_pilot --org=com.mixpilot --no-pub .
+
+      - name: Preserve application source and project configuration
+        run: |
+          git restore --source=HEAD -- pubspec.yaml analysis_options.yaml .gitignore README.md lib test
 
       - name: Resolve dependencies
         run: flutter pub get
@@ -42,3 +51,27 @@ jobs:
 
       - name: Test
         run: flutter test --reporter expanded
+
+      - name: Build Android debug APK
+        run: flutter build apk --debug
+
+      - name: Upload Android debug APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: mix-pilot-android-debug
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Commit generated platform projects
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          git add android ios .metadata pubspec.lock lib test
+          if git diff --cached --quiet; then
+            echo "Platform scaffolding and generated lockfile are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: add generated Android and iOS projects [skip ci]"
+          git push origin HEAD:main

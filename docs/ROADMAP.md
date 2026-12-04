@@ -2,7 +2,7 @@
 
 Feature status must reflect checked-in code and test evidence, not the intended product design.
 
-Status key: [x] implemented in repository; [~] started/partial; [ ] planned/not implemented.
+Status key: [x] implemented and validated; [~] started or partially implemented; [ ] planned or not implemented.
 
 ## Milestone 1 — Project Foundation
 
@@ -11,11 +11,13 @@ Status key: [x] implemented in repository; [~] started/partial; [ ] planned/not 
 - [x] Add Home, Analyze, Mixer, Scenes, and Settings navigation destinations.
 - [x] Add centralized Ui12 product capability profile.
 - [x] Document architecture, safety invariants, protocol research, and roadmap.
-- [x] Add capability unit tests, application smoke test, and CI workflow.
-- [ ] Generate and commit Android and iOS platform projects.
-- [ ] Run Flutter analysis and tests in CI and resolve any findings.
+- [x] Add capability unit tests and application smoke test.
+- [x] Migrate to the standalone Material UI package for Flutter 3.50+.
+- [~] Generate Android and iOS project scaffolding in CI.
+- [ ] Confirm clean Flutter analysis and passing widget/unit tests.
+- [ ] Confirm Android debug APK build and retain generated platform files on main.
 
-**Milestone status: in progress.** App and domain foundations are committed; platform project generation and CI verification remain outstanding.
+**Milestone status: in progress.** The project shell and device profile are committed. Native project generation, CI validation, and Android build confirmation are being completed before moving to audio acquisition.
 
 ## Milestone 2 — Audio Recording and Upload
 - [ ] Audio capture abstraction; Android/iOS microphone and supported external-interface input.
